@@ -1,20 +1,10 @@
-# Weather Data Analyzer
-# You are a meteorologist analyzing historical weather data. The data is provided as a list of tuples, where each tuple contains the ('YYYY-MM-DD', max_temp_celsius, min_temp_celsius, precipitation_mm). Your job is to write a Python script to analyze this weather data.
-
-# You must implement the following functions:
-
-# get_daily_temp_swing(weather_day_tuple):
-# Input: A single weather tuple (date, max_t, min_t, precip).
-# Output: The difference between the max and min temperature for that day.
 
 def get_daily_temp_swing(weather_day_tuple):
-     date, max_t, min_t, precip = weather_day_tuple
-     return max_t - min_t
+    max_t = weather_day_tuple[1]
+    min_t = weather_day_tuple[2]
+    return max_t - min_t
 
 
-# find_day_with_largest_swing(weather_data):
-# Input: The main list of weather data.
-# Output: The date string ('YYYY-MM-DD') of the day with the largest temperature swing. If there’s a tie, return the date that occurs earliest in the list.
 
 def find_day_with_largest_swing(weather_data):
     largest_swing = -1
@@ -30,9 +20,6 @@ def find_day_with_largest_swing(weather_data):
     return best_date
 
 
-# count_days_above_precip(weather_data, threshold):
-# Input: The weather data list and a numerical threshold.
-# Output: The number of days where precipitation was strictly greater than the threshold.
 
 
 def  count_days_above_precip(weather_data, threshold):
@@ -47,11 +34,6 @@ def  count_days_above_precip(weather_data, threshold):
             caunt = caunt + 1
 
     return caunt
-
-# get_monthly_summary(weather_data):
-# Input: The weather data list.
-# Logic: Find all unique months (e.g., '2023-10'). For each month, calculate the average maximum temperature and the total precipitation.
-# Output: A list of tuples ('YYYY-MM', avg_max_temp, total_precip). This list must be sorted by month.
 
 def get_monthly_summary(weather_data):
     
